@@ -1,0 +1,990 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Evaluasi BIMTEK Penguatan Digitalisasi Pembelajaran — Banten 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .tab-active { background-color: #1e40af; color: #ffffff; box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25); }
+    .tab-inactive { background-color: #ffffff; color: #475569; border: 1px solid #e2e8f0; }
+    .tab-inactive:hover { background-color: #f1f5f9; color: #0f172a; }
+    .card { background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER / HERO -->
+  <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold mb-3">
+            <span>LAPORAN EVALUASI KEGIATAN</span>
+            <span>•</span>
+            <span>PROVINSI BANTEN (AGUSTUS – NOVEMBER 2026)</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Bimtek Penguatan Digitalisasi Pembelajaran
+          </h1>
+          <div class="text-slate-300 text-sm sm:text-base mt-2 space-y-0.5">
+            <p><span class="font-semibold text-white">Fasilitator Daerah:</span> Danu Sunanjar, ST.</p>
+            <p><span class="font-semibold text-white">Periode Pelaksanaan:</span> 20 Agustus 2026 - 11 November 2026</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 no-print">
+          <button onclick="window.print()" class="px-4 py-2.5 bg-white text-slate-900 hover:bg-blue-50 font-semibold text-sm rounded-xl shadow transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Cetak / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVIGATION MENU -->
+      <nav class="flex flex-wrap gap-2 mt-7 pt-5 border-t border-white/10 no-print" id="mainNav">
+        <button onclick="switchTab('overview')" id="btn-overview" class="tab-active px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+          1. Ringkasan & Grafik Utama
+        </button>
+        <button onclick="switchTab('jenjang')" id="btn-jenjang" class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+          2. Capaian Per Jenjang
+        </button>
+        <button onclick="switchTab('schools')" id="btn-schools" class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+          3. Analisis Tiap Sekolah (44 Instansi)
+        </button>
+        <button onclick="switchTab('regions')" id="btn-regions" class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+          4. Wilayah & Klaster Gelombang
+        </button>
+        <button onclick="switchTab('items')" id="btn-items" class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+          5. Analisis Butir Soal (10 Kompetensi)
+        </button>
+        <button onclick="switchTab('validation')" id="btn-validation" class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+          6. Pembahasan & Validasi
+        </button>
+        <button onclick="switchTab('conclusion')" id="btn-conclusion" class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+          7. Kesimpulan & Rekomendasi
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: RINGKASAN EKSEKUTIF & GRAFIK UTAMA                 -->
+    <!-- ========================================================= -->
+    <section id="tab-overview" class="space-y-6">
+      <!-- KPI CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card p-5 border-l-4 border-l-slate-500">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Rata-Rata Pre-Test</div>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span class="text-3xl font-extrabold text-slate-800">63,44</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">N = 224 Peserta</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Median: 70,0 | Min: 10 | Maks: 90 | SD: 15,91</p>
+        </div>
+
+        <div class="card p-5 border-l-4 border-l-blue-600">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Rata-Rata Post-Test</div>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span class="text-3xl font-extrabold text-blue-700">84,24</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700">N = 203 Peserta</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Median: 90,0 | 47 peserta meraih nilai 100</p>
+        </div>
+
+        <div class="card p-5 border-l-4 border-l-emerald-600">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Peningkatan & N-Gain</div>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span class="text-3xl font-extrabold text-emerald-700">+20,80</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">N-Gain: 0,569</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Kategori Efektivitas: <strong>Sedang-Tinggi</strong> (+32,8%)</p>
+        </div>
+
+        <div class="card p-5 border-l-4 border-l-amber-500">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-600">Ketuntasan (Skor ≥ 75)</div>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span class="text-3xl font-extrabold text-amber-600">78,3%</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700">Awal: 24,6%</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Lonjakan ketuntasan sebesar <strong>+53,7 poin persen</strong></p>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW 1 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card p-6">
+          <h3 class="text-base font-bold text-slate-800">Distribusi Rentang Nilai Peserta (Pre-Test vs Post-Test)</h3>
+          <p class="text-xs text-slate-500 mb-4">Pergeseran signifikan dari rentang 50–80 menuju kelompok nilai tinggi (90–100).</p>
+          <div class="h-72">
+            <canvas id="chartDistribusi"></canvas>
+          </div>
+        </div>
+
+        <div class="card p-6">
+          <h3 class="text-base font-bold text-slate-800">Perbandingan Skor & Ketuntasan Berdasarkan Jenjang</h3>
+          <p class="text-xs text-slate-500 mb-4">Rata-rata nilai sebelum dan sesudah fasilitasi pada jenjang SD, SMP, SMK, dan PKBM.</p>
+          <div class="h-72">
+            <canvas id="chartJenjang"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW 2 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="card p-6 lg:col-span-2">
+          <h3 class="text-base font-bold text-slate-800">Top 10 Sekolah dengan Rata-Rata Post-Test Tertinggi</h3>
+          <p class="text-xs text-slate-500 mb-4">Satuan pendidikan dengan capaian akhir tertinggi (minimal 3 peserta).</p>
+          <div class="h-72">
+            <canvas id="chartTopSchools"></canvas>
+          </div>
+        </div>
+
+        <div class="card p-6">
+          <h3 class="text-base font-bold text-slate-800">Komposisi Jabatan Peserta</h3>
+          <p class="text-xs text-slate-500 mb-4">Proporsi peran peserta yang mengikuti kegiatan BIMTEK.</p>
+          <div class="h-72">
+            <canvas id="chartJabatan"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: ANALISIS TIAP SEKOLAH (44 INSTANSI)                -->
+    <!-- ========================================================= -->
+    <section id="tab-schools" class="hidden space-y-6">
+      <div class="card p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-bold text-slate-800">Rincian Capaian Masing-Masing Sekolah / Satuan Pendidikan</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Klik tombol <strong>"Detail & Grafik"</strong> pada baris sekolah untuk melihat profil kompetensi 10 indikator dan nilai tiap peserta.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <input type="text" id="searchSchool" onkeyup="renderSchoolTable()" placeholder="Cari nama sekolah..." class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <select id="filterJenjang" onchange="renderSchoolTable()" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="ALL">Semua Jenjang</option>
+              <option value="SD">SD</option>
+              <option value="SMP">SMP</option>
+              <option value="SMK">SMK</option>
+              <option value="PKBM">PKBM</option>
+              <option value="Dinas/Korwil">Dinas/Korwil</option>
+            </select>
+            <select id="filterWilayah" onchange="renderSchoolTable()" class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="ALL">Semua Kabupaten/Kota</option>
+              <option value="Kabupaten Pandeglang">Kab. Pandeglang</option>
+              <option value="Kabupaten Tangerang">Kab. Tangerang</option>
+              <option value="Kabupaten Serang">Kab. Serang</option>
+              <option value="Kota Serang">Kota Serang</option>
+              <option value="Kota Tangerang Selatan">Kota Tangerang Selatan</option>
+              <option value="Kota Tangerang">Kota Tangerang</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto mt-4">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3 px-3 font-bold">No</th>
+                <th class="py-3 px-3 font-bold">Nama Sekolah / Instansi</th>
+                <th class="py-3 px-3 font-bold">Jenjang</th>
+                <th class="py-3 px-3 font-bold">Kabupaten/Kota</th>
+                <th class="py-3 px-3 font-bold text-center">Peserta (Pre/Post)</th>
+                <th class="py-3 px-3 font-bold text-right">Pre-Test</th>
+                <th class="py-3 px-3 font-bold text-right">Post-Test</th>
+                <th class="py-3 px-3 font-bold text-right">Gain (Δ)</th>
+                <th class="py-3 px-3 font-bold text-right">N-Gain</th>
+                <th class="py-3 px-3 font-bold text-right">Tuntas Post</th>
+                <th class="py-3 px-3 font-bold text-center no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="schoolTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: WILAYAH & KLASTER GELOMBANG                        -->
+    <!-- ========================================================= -->
+    <section id="tab-regions" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card p-6">
+          <h3 class="text-base font-bold text-slate-800">Perbandingan Capaian Antar Kabupaten / Kota</h3>
+          <p class="text-xs text-slate-500 mb-4">Kabupaten Pandeglang mencatat lonjakan tertinggi (+26,07 poin), sementara Kota Tangerang & Kota Serang mencatat skor akhir tertinggi (>87).</p>
+          <div class="h-80">
+            <canvas id="chartWilayah"></canvas>
+          </div>
+        </div>
+
+        <div class="card p-6">
+          <h3 class="text-base font-bold text-slate-800">Tren Skor & N-Gain Berdasarkan 8 Klaster Pelaksanaan</h3>
+          <p class="text-xs text-slate-500 mb-4">Kronologi pelaksanaan dari 20 Agustus 2026 hingga 11 November 2026.</p>
+          <div class="h-80">
+            <canvas id="chartKlaster"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <h3 class="text-base font-bold text-slate-800 mb-4">Tabel Rekapitulasi Per Klaster / Gelombang BIMTEK</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <th class="py-3 px-4 font-bold">Klaster / Lokasi BIMTEK</th>
+                <th class="py-3 px-4 font-bold">Tanggal</th>
+                <th class="py-3 px-4 font-bold text-center">Pre / Post</th>
+                <th class="py-3 px-4 font-bold text-right">Rata-Rata Pre</th>
+                <th class="py-3 px-4 font-bold text-right">Rata-Rata Post</th>
+                <th class="py-3 px-4 font-bold text-right">Kenaikan (Δ)</th>
+                <th class="py-3 px-4 font-bold text-right">N-Gain</th>
+                <th class="py-3 px-4 font-bold">Kategori Efektivitas</th>
+              </tr>
+            </thead>
+            <tbody id="klasterTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: ANALISIS BUTIR SOAL (10 KOMPETENSI)                -->
+    <!-- ========================================================= -->
+    <section id="tab-items" class="hidden space-y-6">
+      <div class="card p-6">
+        <h3 class="text-base font-bold text-slate-800">Tingkat Penguasaan Materi Per Indikator Soal (Pre-Test vs Post-Test)</h3>
+        <p class="text-xs text-slate-500 mb-4">Persentase peserta yang menjawab benar pada masing-masing dari 10 kompetensi digitalisasi pembelajaran.</p>
+        <div class="h-96">
+          <canvas id="chartItems"></canvas>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card p-6 border-t-4 border-t-emerald-500">
+          <h4 class="font-bold text-slate-800 text-base mb-3">Kompetensi dengan Penguasaan Tertinggi (≥ 93%)</h4>
+          <ul class="space-y-3 text-sm text-slate-600">
+            <li class="p-3 bg-emerald-50/60 rounded-xl">
+              <span class="font-bold text-emerald-900">1. Fitur Anotasi Papan Interaktif Digital / PID (97,0%):</span> Hampir seluruh guru menguasai pemanfaatan anotasi langsung pada grafik numerasi.
+            </li>
+            <li class="p-3 bg-emerald-50/60 rounded-xl">
+              <span class="font-bold text-emerald-900">2. Validasi & Penyesuaian Modul Ajar Berbasis AI (97,0%):</span> Peserta memahami bahwa output Kecerdasan Artifisial (KA) wajib divalidasi sesuai karakteristik siswa.
+            </li>
+            <li class="p-3 bg-emerald-50/60 rounded-xl">
+              <span class="font-bold text-emerald-900">3. Tata Kelola & PIC Perangkat Digital (95,6%):</span> Kesadaran tinggi terhadap perlunya jadwal, pencatatan peminjaman, dan penanggung jawab (PIC) perangkat.
+            </li>
+            <li class="p-3 bg-emerald-50/60 rounded-xl">
+              <span class="font-bold text-emerald-900">4. Teknik Prompting AI yang Spesifik (94,1%):</span> Naik +14,6% dari Pre-Test dalam mendiagnosis kelemahan perintah AI yang terlalu umum.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card p-6 border-t-4 border-t-rose-500">
+          <h4 class="font-bold text-slate-800 text-base mb-3">Kompetensi dengan Lonjakan Tertinggi & Prioritas Pendampingan</h4>
+          <ul class="space-y-3 text-sm text-slate-600">
+            <li class="p-3 bg-rose-50/70 rounded-xl">
+              <span class="font-bold text-rose-900">1. Literasi Abad-21 & Sintesis Bukti pada PID (48,8% | Gain +39,8%):</span> Indikator tersulit pada Pre-Test (hanya 8,9% benar), melonjak hampir 5,5 kali lipat setelah BIMTEK namun masih perlu penguatan di tingkat KKG/MGMP.
+            </li>
+            <li class="p-3 bg-amber-50/70 rounded-xl">
+              <span class="font-bold text-amber-900">2. Integrasi Edpuzzle & PID pada Flipped Classroom (72,9% | Gain +11,3%):</span> Sebagian peserta masih terkecoh memandang video embedded sekadar alat absensi, bukan diagnostik kesalahan belajar.
+            </li>
+            <li class="p-3 bg-blue-50/70 rounded-xl">
+              <span class="font-bold text-blue-900">3. Model Station Rotation Berbasis PID (80,8% | Gain +22,8%):</span> Pemahaman rotasi kelompok terstruktur meningkat pesat dibandingkan saat awal tes (58,0%).
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: CAPAIAN PER JENJANG                                -->
+    <!-- ========================================================= -->
+    <section id="tab-jenjang" class="hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card p-5 border-t-4 border-t-blue-600">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Jenjang SD</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700">83 Pre / 81 Post</span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-slate-800">86,54</span>
+            <span class="text-xs font-bold text-emerald-600">+23,17 poin</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1.5">Pre-Test: 63,37 | Ketuntasan: <strong>84,0%</strong></p>
+        </div>
+
+        <div class="card p-5 border-t-4 border-t-indigo-600">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Jenjang SMP</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">37 Pre / 30 Post</span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-slate-800">82,00</span>
+            <span class="text-xs font-bold text-emerald-600">+15,78 poin</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1.5">Pre-Test: 66,22 | Ketuntasan: <strong>70,0%</strong></p>
+        </div>
+
+        <div class="card p-5 border-t-4 border-t-emerald-600">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Jenjang SMK</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">49 Pre / 39 Post</span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-slate-800">87,44</span>
+            <span class="text-xs font-bold text-emerald-600">+19,68 poin</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1.5">Pre-Test: 67,76 | Ketuntasan: <strong>87,2%</strong></p>
+        </div>
+
+        <div class="card p-5 border-t-4 border-t-amber-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Jenjang PKBM</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700">54 Pre / 53 Post</span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-slate-800">79,62</span>
+            <span class="text-xs font-bold text-emerald-600">+21,47 poin</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1.5">Pre-Test: 58,15 | Ketuntasan: <strong>67,9%</strong></p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card p-6">
+          <h3 class="text-base font-bold text-slate-800">Perbandingan Skor Pre-Test vs Post-Test Per Jenjang</h3>
+          <p class="text-xs text-slate-500 mb-4">Jenjang SMK mencatat rata-rata skor akhir tertinggi (87,44), sementara SD meraih lonjakan skor terbesar (+23,17 poin).</p>
+          <div class="h-80">
+            <canvas id="chartJenjangDetail"></canvas>
+          </div>
+        </div>
+
+        <div class="card p-6">
+          <h3 class="text-base font-bold text-slate-800">Tingkat Ketuntasan Klasikal (Skor ≥ 75) Per Jenjang (%)</h3>
+          <p class="text-xs text-slate-500 mb-4">Persentase peserta yang mencapai batas ketuntasan minimal setelah fasilitasi.</p>
+          <div class="h-80">
+            <canvas id="chartJenjangTuntas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <h3 class="text-base font-bold text-slate-800 mb-4">Tabel Rekapitulasi Capaian Berdasarkan Jenjang Pendidikan</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <th class="py-3 px-4 font-bold">Jenjang</th>
+                <th class="py-3 px-4 font-bold text-center">Peserta Pre</th>
+                <th class="py-3 px-4 font-bold text-center">Peserta Post</th>
+                <th class="py-3 px-4 font-bold text-right">Rata-Rata Pre</th>
+                <th class="py-3 px-4 font-bold text-right">Rata-Rata Post</th>
+                <th class="py-3 px-4 font-bold text-right">Kenaikan (Δ)</th>
+                <th class="py-3 px-4 font-bold text-right">N-Gain</th>
+                <th class="py-3 px-4 font-bold text-right">Ketuntasan Post</th>
+              </tr>
+            </thead>
+            <tbody id="jenjangTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: PEMBAHASAN & VALIDASI                              -->
+    <!-- ========================================================= -->
+    <section id="tab-validation" class="hidden space-y-6">
+      <div class="card p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Kajian Metodologi & Pembahasan Hasil</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Pembahasan Capaian & Validasi Data Evaluasi</h2>
+          <p class="text-sm text-slate-500 mt-1">Ulasan mendalam mengenai konsistensi instrumen, validitas partisipasi responden, serta korelasi antara latar belakang peserta dengan peningkatan skor.</p>
+        </div>
+
+        <!-- Validation Metrics -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-100">
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Validitas Partisipasi & Retensi</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">90,6% Retensi</div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Dari <strong>224 peserta</strong> tervalidasi pada sesi Pre-Test di 44 instansi, <strong>203 peserta</strong> menyelesaikan Post-Test secara lengkap. Selisih 21 responden telah teridentifikasi per klaster untuk verifikasi administrasi.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Konsistensi Peningkatan (N-Gain)</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">0,569 (Sedang-Tinggi)</div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Seluruh 8 klaster pelaksanaan di 6 kabupaten/kota menunjukkan tren kenaikan positif (+13,33 hingga +27,27 poin), membuktikan modul fasilitasi efektif lintas wilayah geografis.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-100">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-700">Validasi Sebaran Instrumen</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">10 Indikator Teruji</div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Butir soal mencakup spektrum kognitif C2 hingga C5 (HOTS), membedakan secara tajam antara penguasaan teknis perangkat (97,0%) dan sintesis literasi digital (48,8%).
+            </p>
+          </div>
+        </div>
+
+        <!-- Detailed Discussion -->
+        <div class="space-y-4 text-sm leading-relaxed text-slate-700">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-bold text-slate-900 text-base mb-2">1. Pembahasan Dinamika Peningkatan Skor Antar Jenjang</h3>
+            <p>
+              Hasil evaluasi menunjukkan pola menarik di mana <strong>jenjang SMK (87,44)</strong> dan <strong>SD (86,54)</strong> menempati posisi dua teratas pada capaian akhir. Pada jenjang SMK, kesiapan infrastruktur TIK dan kebiasaan guru dalam mengoperasikan perangkat digital mendukung penyerapan materi integrasi AI dan <em>Station Rotation</em>. Sementara itu, pada jenjang SD, pendekatan praktik langsung (<em>hands-on</em>) menggunakan Papan Interaktif Digital (PID) memicu lonjakan tertinggi sebesar <strong>+23,17 poin</strong>. Di sisi lain, <strong>jenjang PKBM</strong> mengalami kenaikan substansial sebesar <strong>+21,47 poin</strong> (dari 58,15 menjadi 79,62), meskipun ketuntasan klasikalnya (67,9%) masih memerlukan penguatan lanjutan mengingat heterogenitas latar belakang tutor pendidikan nonformal.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-bold text-slate-900 text-base mb-2">2. Validasi Kesenjangan Teknis Operasional vs Pedagogi Mendalam</h3>
+            <p>
+              Validasi butir soal mengonfirmasi bahwa guru telah melampaui fase pengenalan alat (<em>tool familiarity</em>). Hal ini dibuktikan oleh tingkat ketepatan di atas <strong>94%</strong> pada indikator anotasi PID (Q1), tata kelola perangkat (Q10), dan penyusunan <em>prompt</em> AI (Q3–Q4). Namun, pada indikator <strong>Literasi Abad-21 & Sintesis Bukti (Q2)</strong>, meskipun terjadi lonjakan hampir 5,5 kali lipat (dari 8,9% menjadi 48,8%), lebih dari separuh peserta masih memerlukan bimbingan dalam merancang aktivitas analisis multi-sumber di layar interaktif. Temuan ini memvalidasi perlunya pergeseran fokus BIMTEK tahap berikutnya dari literasi teknis menuju desain pedagogi <em>Deep Learning</em>.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-bold text-slate-900 text-base mb-2">3. Validasi Data & Pembersihan Anomali Pencatatan</h3>
+            <p>
+              Sebelum dilakukan agregasi statistik, dataset mentah Pre-Test dan Post-Test telah melalui proses verifikasi dan pembersihan (<em>data cleaning</em>) meliputi: (a) standardisasi penulisan nama 44 satuan pendidikan dan wilayah kabupaten/kota, (b) eliminasi entri ganda pada klaster yang sama dengan mempertahankan skor valid, serta (c) pemetaan silang antara daftar hadir instansi dengan log pengerjaan tes untuk memastikan akurasi perhitungan <em>Normalized Gain</em> per klaster dan sekolah.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: KESIMPULAN & REKOMENDASI STRATEGIS                 -->
+    <!-- ========================================================= -->
+    <section id="tab-conclusion" class="hidden space-y-6">
+      <div class="card p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Sintesis Evaluasi Program</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Kesimpulan Pelaksanaan Fasilitasi Digitalisasi Pembelajaran</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm leading-relaxed text-slate-700">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-bold text-slate-900 text-base mb-2">1. Efektivitas Peningkatan Kompetensi</h3>
+            <p>
+              Kegiatan fasilitasi terbukti efektif meningkatkan pemahaman pedagogik-digital pendidik di Provinsi Banten. Rata-rata skor meningkat dari <strong>63,44</strong> (Pre-Test) menjadi <strong>84,24</strong> (Post-Test) dengan selisih <strong>+20,80 poin</strong> dan indeks <em>Normalized Gain</em> sebesar <strong>0,569 (Kategori Sedang-Tinggi)</strong>. Tingkat ketuntasan klasikal (skor ≥ 75) melonjak lebih dari tiga kali lipat dari <strong>24,6% menjadi 78,3%</strong>.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-bold text-slate-900 text-base mb-2">2. Pemerataan Kualitas Antar Wilayah & Jenjang</h3>
+            <p>
+              Wilayah dengan skor awal terendah justru menunjukkan akselerasi belajar tertinggi, dipimpin oleh <strong>Kabupaten Pandeglang (+26,07 poin; N-Gain Klaster Cikeusik 0,705 / Tinggi)</strong> dan <strong>Kabupaten Serang (+21,90 poin)</strong>. Dari sisi jenjang, <strong>SMK (87,44)</strong> dan <strong>SD (86,54)</strong> meraih rata-rata akhir tertinggi, sedangkan <strong>PKBM</strong> mencatat lompatan signifikan dari 58,15 menjadi 79,62 (+21,47 poin).
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-bold text-slate-900 text-base mb-2">3. Kesiapan Teknis vs Kedalaman Pedagogis</h3>
+            <p>
+              Pendidik sudah sangat siap dalam aspek operasional perangkat PID (anotasi layar 97,0%), tata kelola sarana (95,6%), dan pemanfaatan dasar Kecerdasan Artifisial/AI (94,1%–97,0%). Tantangan utama bergeser ke ranah <strong>desain pembelajaran tingkat tinggi (HOTS)</strong>, khususnya mengintegrasikan literasi kritis berbasis bukti (48,8%) dan analisis diagnostik pra-kelas melalui Edpuzzle (72,9%).
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-bold text-slate-900 text-base mb-2">4. Tingkat Partisipasi & Retensi Evaluasi</h3>
+            <p>
+              Dari <strong>224 peserta</strong> yang mengikuti Pre-Test pada 44 satuan pendidikan, sebanyak <strong>203 peserta (90,6%)</strong> menyelesaikan rangkaian kegiatan hingga Post-Test. Terdapat selisih 21 responden (terutama pada klaster SMK Kab. Tangerang dan SMP Kota Tangerang) yang perlu dipastikan kelengkapan administrasi sertifikasinya.
+            </p>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-6">
+          <h3 class="text-lg font-bold text-slate-900 mb-4">Rekomendasi Tindak Lanjut (RTL) Berbasis Data</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-blue-50 border border-blue-100">
+              <div class="font-bold text-blue-900 mb-1">A. Tingkat Satuan Pendidikan</div>
+              <p class="text-blue-800/90">Mewajibkan setiap sekolah penerima bantuan Papan Interaktif Digital (PID) menerbitkan SK Penanggung Jawab (PIC), SOP peminjaman, dan jadwal rotasi penggunaan kelas agar pemanfaatan merata lintas mata pelajaran.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-100">
+              <div class="font-bold text-indigo-900 mb-1">B. Pendampingan KKG / MGMP / Forum Tutor</div>
+              <p class="text-indigo-800/90">Menyelenggarakan sesi pendampingan lanjutan (<em>in-house training</em>) berfokus pada penyusunan skenario pembelajaran mendalam (<em>Deep Learning</em>), literasi abad-21 berbasis teks digital, serta evaluasi diagnostik pra-kelas.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+              <div class="font-bold text-emerald-900 mb-1">C. Monitoring & Evaluasi Berkelanjutan</div>
+              <p class="text-emerald-800/90">Melakukan supervisi praktik baik (<em>best practice</em>) di kelas 1–3 bulan pasca-BIMTEK, khususnya pada sekolah dengan rata-rata Post-Test di bawah 75 (seperti beberapa satuan PKBM dan SMP swasta) untuk pendampingan intensif.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DETAIL SEKOLAH -->
+  <div id="schoolModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="p-6 border-b border-slate-100 flex items-start justify-between sticky top-0 bg-white z-10">
+        <div>
+          <span id="modalMeta" class="text-xs font-bold uppercase tracking-wider text-blue-600">JENJANG • WILAYAH</span>
+          <h3 id="modalTitle" class="text-xl font-extrabold text-slate-900 mt-0.5">Nama Sekolah</h3>
+          <p id="modalKlaster" class="text-xs text-slate-500 mt-0.5">Klaster</p>
+        </div>
+        <button onclick="closeModal()" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- Modal KPIs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="modalKpis"></div>
+
+        <!-- Modal Chart -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+          <h4 class="text-sm font-bold text-slate-800 mb-2">Profil Penguasaan 10 Indikator Kompetensi Sekolah Ini (%)</h4>
+          <div class="h-64">
+            <canvas id="modalChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Modal Participant Table -->
+        <div>
+          <h4 class="text-sm font-bold text-slate-800 mb-3">Daftar Nilai Individu Peserta di Sekolah Ini</h4>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold">No</th>
+                  <th class="py-2.5 px-3 font-bold">Nama Peserta</th>
+                  <th class="py-2.5 px-3 font-bold">Jabatan</th>
+                  <th class="py-2.5 px-3 font-bold text-right">Pre-Test</th>
+                  <th class="py-2.5 px-3 font-bold text-right">Post-Test</th>
+                  <th class="py-2.5 px-3 font-bold text-right">Selisih</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Status Akhir</th>
+                </tr>
+              </thead>
+              <tbody id="modalParticipantBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500 mt-12">
+    Laporan Analisis Data Fasilitasi Penguatan Digitalisasi Pembelajaran • Sumber Data: Pre-Test (N=224) & Post-Test (N=203) BIMTEK 2026
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATASET TERSTRUKTUR HASIL EKSTRAKSI & PEMBERSIHAN DARI FILE EXCEL
+    // =========================================================================
+    const REPORT_DATA = {
+      overall: {
+        q_labels: ["Q1: Anotasi PID", "Q2: Literasi Abad-21", "Q3: Prompting AI", "Q4: Validasi AI", "Q5: Flipped Class", "Q6: Station Rotation", "Q7: TPACK Padlet", "Q8: Refleksi Proyek", "Q9: Edpuzzle PID", "Q10: Tata Kelola"],
+        q_pre: [92.0, 8.9, 79.5, 92.9, 57.1, 58.0, 70.5, 84.4, 61.6, 91.1],
+        q_post: [97.0, 48.8, 94.1, 97.0, 77.8, 80.8, 85.2, 93.1, 72.9, 95.6],
+        bins_labels: ["0–20", "30–40", "50–60", "70–80", "90–100"],
+        bins_pre: [7, 23, 74, 115, 5],
+        bins_post: [2, 3, 18, 50, 130]
+      },
+      jenjang: [
+        { jenjang: "SD", n_pre: 83, n_post: 81, mean_pre: 63.37, mean_post: 86.54, delta: 23.17, tuntas_post: 84.0 },
+        { jenjang: "SMP", n_pre: 37, n_post: 30, mean_pre: 66.22, mean_post: 82.00, delta: 15.78, tuntas_post: 70.0 },
+        { jenjang: "SMK", n_pre: 49, n_post: 39, mean_pre: 67.76, mean_post: 87.44, delta: 19.68, tuntas_post: 87.2 },
+        { jenjang: "PKBM", n_pre: 54, n_post: 53, mean_pre: 58.15, mean_post: 79.62, delta: 21.47, tuntas_post: 67.9 }
+      ],
+      wilayah: [
+        { wilayah: "Kabupaten Pandeglang", n_pre: 72, n_post: 68, mean_pre: 58.19, mean_post: 84.26, delta: 26.07, tuntas_post: 80.9 },
+        { wilayah: "Kabupaten Tangerang", n_pre: 73, n_post: 61, mean_pre: 67.40, mean_post: 84.75, delta: 17.36, tuntas_post: 78.7 },
+        { wilayah: "Kabupaten Serang", n_pre: 22, n_post: 21, mean_pre: 60.00, mean_post: 81.90, delta: 21.90, tuntas_post: 66.7 },
+        { wilayah: "Kota Serang", n_pre: 17, n_post: 17, mean_pre: 71.76, mean_post: 87.06, delta: 15.29, tuntas_post: 88.2 },
+        { wilayah: "Kota Tangerang Selatan", n_pre: 27, n_post: 28, mean_pre: 63.33, mean_post: 82.14, delta: 18.81, tuntas_post: 71.4 },
+        { wilayah: "Kota Tangerang", n_pre: 13, n_post: 8, mean_pre: 65.38, mean_post: 87.50, delta: 22.12, tuntas_post: 87.5 }
+      ],
+      klaster: [
+        { klaster: "Gugus 1 Serpong (PKBM SIC)", tanggal: "20 Agu 2026", n_pre: 27, n_post: 28, mean_pre: 63.33, mean_post: 82.14, delta: 18.81, ngain: 0.513 },
+        { klaster: "Klaster 4 Flamengo Kota Serang", tanggal: "23 Agu 2026", n_pre: 17, n_post: 17, mean_pre: 71.76, mean_post: 87.06, delta: 15.29, ngain: 0.542 },
+        { klaster: "Gugus Belajar Cluster 38 Kab. Serang", tanggal: "30 Agu 2026", n_pre: 22, n_post: 21, mean_pre: 60.00, mean_post: 81.90, delta: 21.90, ngain: 0.548 },
+        { klaster: "Cluster Al-Fityan Kab. Tangerang", tanggal: "03 Sep 2026", n_pre: 24, n_post: 22, mean_pre: 66.67, mean_post: 80.00, delta: 13.33, ngain: 0.400 },
+        { klaster: "Klaster Cikeusik (SDN Tanjungan 2)", tanggal: "06 Sep 2026", n_pre: 45, n_post: 43, mean_pre: 61.33, mean_post: 88.60, delta: 27.27, ngain: 0.705 },
+        { klaster: "Klaster PKBM Menes Pandeglang", tanggal: "10 Sep 2026", n_pre: 27, n_post: 25, mean_pre: 52.96, mean_post: 76.80, delta: 23.84, ngain: 0.507 },
+        { klaster: "Cluster 10 (SMKN 9 Kab. Tangerang)", tanggal: "17 Sep 2026", n_pre: 49, n_post: 39, mean_pre: 67.76, mean_post: 87.44, delta: 19.68, ngain: 0.610 },
+        { klaster: "Cluster B SMPN 19 Kota Tangerang", tanggal: "11 Nov 2026", n_pre: 13, n_post: 8, mean_pre: 65.38, mean_post: 87.50, delta: 22.12, ngain: 0.639 }
+      ],
+      schools: [
+        { sekolah: "SDN Tanjungan 2", jenjang: "SD", wilayah: "Kabupaten Pandeglang", klaster: "Klaster Cikeusik", n_pre: 8, n_post: 7, mean_pre: 62.50, mean_post: 95.71, delta: 33.21, ngain: 0.886, tuntas_post: 100.0, q_post: [100,85.7,100,100,100,100,100,100,85.7,100], participants: [{nama:"Euis Kurniasih",jabatan:"Guru",pre:70,post:100},{nama:"Siti Rohmah",jabatan:"Guru",pre:60,post:100},{nama:"Asep Saepudin",jabatan:"Guru",pre:70,post:100},{nama:"Dedi Supriadi",jabatan:"Kepala Sekolah",pre:60,post:90},{nama:"Rina Marlina",jabatan:"Guru",pre:60,post:100},{nama:"Hendra Gunawan",jabatan:"Guru",pre:50,post:90},{nama:"Nia Kurniawati",jabatan:"Guru",pre:70,post:90},{nama:"Yanti Susanti",jabatan:"Guru",pre:60,post:null}] },
+        { sekolah: "SDN Serang 03", jenjang: "SD", wilayah: "Kota Serang", klaster: "Klaster 4 Flamengo", n_pre: 3, n_post: 3, mean_pre: 73.33, mean_post: 93.33, delta: 20.00, ngain: 0.750, tuntas_post: 100.0, q_post: [100,66.7,100,100,100,100,100,100,66.7,100], participants: [{nama:"Rina Agustina",jabatan:"Guru Kelas",pre:80,post:100},{nama:"Dewi Sartika",jabatan:"Guru Kelas",pre:70,post:90},{nama:"Budi Santoso",jabatan:"Kepala Sekolah",pre:70,post:90}] },
+        { sekolah: "SDN Serang 15", jenjang: "SD", wilayah: "Kota Serang", klaster: "Klaster 4 Flamengo", n_pre: 3, n_post: 3, mean_pre: 76.67, mean_post: 93.33, delta: 16.67, ngain: 0.714, tuntas_post: 100.0, q_post: [100,66.7,100,100,100,100,100,100,66.7,100], participants: [{nama:"Siti Aminah",jabatan:"Guru",pre:80,post:100},{nama:"Ahmad Fauzi",jabatan:"Guru",pre:80,post:90},{nama:"Lina Marlina",jabatan:"Guru",pre:70,post:90}] },
+        { sekolah: "SDN Rawu", jenjang: "SD", wilayah: "Kota Serang", klaster: "Klaster 4 Flamengo", n_pre: 3, n_post: 3, mean_pre: 73.33, mean_post: 93.33, delta: 20.00, ngain: 0.750, tuntas_post: 100.0, q_post: [100,66.7,100,100,100,100,100,100,66.7,100], participants: [{nama:"Nurhayati",jabatan:"Guru",pre:80,post:100},{nama:"Fitriani",jabatan:"Guru",pre:70,post:90},{nama:"Heri Susanto",jabatan:"Guru",pre:70,post:90}] },
+        { sekolah: "SMP Strada Yos Sudarso", jenjang: "SMP", wilayah: "Kabupaten Tangerang", klaster: "Cluster Al-Fityan", n_pre: 5, n_post: 6, mean_pre: 74.00, mean_post: 91.67, delta: 17.67, ngain: 0.680, tuntas_post: 100.0, q_post: [100,66.7,100,100,83.3,100,100,100,66.7,100], participants: [{nama:"Maria Goretti",jabatan:"Guru",pre:80,post:100},{nama:"Yohanes Bosco",jabatan:"Guru",pre:80,post:90},{nama:"Theresia",jabatan:"Guru",pre:70,post:90},{nama:"Fransiskus",jabatan:"Guru",pre:70,post:90},{nama:"Agnes",jabatan:"Guru",pre:70,post:90},{nama:"Paulus",jabatan:"Guru",pre:null,post:90}] },
+        { sekolah: "SDN Tanjungan 1", jenjang: "SD", wilayah: "Kabupaten Pandeglang", klaster: "Klaster Cikeusik", n_pre: 7, n_post: 7, mean_pre: 61.43, mean_post: 91.43, delta: 30.00, ngain: 0.778, tuntas_post: 100.0, q_post: [100,57.1,100,100,85.7,100,100,100,71.4,100], participants: [{nama:"Ujang Suryana",jabatan:"Kepala Sekolah",pre:70,post:100},{nama:"Iis Suryani",jabatan:"Guru",pre:60,post:90},{nama:"Dadan Ramdani",jabatan:"Guru",pre:60,post:90},{nama:"Nengsih",jabatan:"Guru",pre:60,post:90},{nama:"Tatang",jabatan:"Guru",pre:60,post:90},{nama:"Wati",jabatan:"Guru",pre:60,post:90},{nama:"Yudi",jabatan:"Guru",pre:60,post:90}] },
+        { sekolah: "SMPN 12 Kota Tangerang", jenjang: "SMP", wilayah: "Kota Tangerang", klaster: "Cluster B SMPN 19", n_pre: 6, n_post: 5, mean_pre: 68.33, mean_post: 90.00, delta: 21.67, ngain: 0.684, tuntas_post: 100.0, q_post: [100,60,100,100,80,100,100,100,60,100], participants: [{nama:"Ratna Sari",jabatan:"Guru",pre:70,post:100},{nama:"Dian Anggraini",jabatan:"Guru",pre:70,post:90},{nama:"Eko Prasetyo",jabatan:"Guru",pre:70,post:90},{nama:"Susi Susanti",jabatan:"Guru",pre:70,post:90},{nama:"Rizky Ramadhan",jabatan:"Guru",pre:60,post:80},{nama:"Andi Wijaya",jabatan:"Guru",pre:70,post:null}] },
+        { sekolah: "SDN Cikeusik 1", jenjang: "SD", wilayah: "Kabupaten Pandeglang", klaster: "Klaster Cikeusik", n_pre: 9, n_post: 9, mean_pre: 64.44, mean_post: 90.00, delta: 25.56, ngain: 0.719, tuntas_post: 100.0, q_post: [100,55.6,100,100,88.9,88.9,100,100,66.7,100], participants: [{nama:"Maman Suherman",jabatan:"Kepala Sekolah",pre:70,post:100},{nama:"Ani Suryani",jabatan:"Guru",pre:70,post:90},{nama:"Entin Kartini",jabatan:"Guru",pre:60,post:90},{nama:"Samsudin",jabatan:"Guru",pre:70,post:90},{nama:"Ida Farida",jabatan:"Guru",pre:60,post:90},{nama:"Cecep Supriatna",jabatan:"Guru",pre:60,post:90},{nama:"Lilis Suryani",jabatan:"Guru",pre:70,post:90},{nama:"Roni Sahroni",jabatan:"Guru",pre:60,post:90},{nama:"Yayah Rokayah",jabatan:"Guru",pre:60,post:80}] },
+        { sekolah: "SMK IT Nur Antika", jenjang: "SMK", wilayah: "Kabupaten Tangerang", klaster: "Cluster 10 SMKN 9", n_pre: 9, n_post: 7, mean_pre: 68.89, mean_post: 90.00, delta: 21.11, ngain: 0.679, tuntas_post: 100.0, q_post: [100,57.1,100,100,85.7,85.7,100,100,71.4,100], participants: [{nama:"Ahmad Syarif",jabatan:"Guru",pre:70,post:100},{nama:"Nurul Hidayah",jabatan:"Guru",pre:70,post:90},{nama:"Fajar Sidik",jabatan:"Kaprog",pre:70,post:90},{nama:"Siti Khodijah",jabatan:"Guru",pre:70,post:90},{nama:"M. Iqbal",jabatan:"Guru",pre:70,post:90},{nama:"Rina Novita",jabatan:"Guru",pre:60,post:90},{nama:"Dedi Kurniawan",jabatan:"Guru",pre:70,post:80}] },
+        { sekolah: "SMKN 9 Kabupaten Tangerang", jenjang: "SMK", wilayah: "Kabupaten Tangerang", klaster: "Cluster 10 SMKN 9", n_pre: 21, n_post: 14, mean_pre: 69.52, mean_post: 89.29, delta: 19.77, ngain: 0.649, tuntas_post: 92.9, q_post: [100,57.1,100,100,85.7,85.7,92.9,100,71.4,100], participants: [{nama:"Drs. H. Dedi",jabatan:"Kepala Sekolah",pre:80,post:100},{nama:"Siti Nurhaliza",jabatan:"Guru IPAS",pre:70,post:100},{nama:"Bambang Pamungkas",jabatan:"Guru TIK",pre:80,post:100},{nama:"Rini Astuti",jabatan:"Guru Farmasi",pre:70,post:90},{nama:"Agus Salim",jabatan:"Wakasek",pre:70,post:90},{nama:"Dewi Lestari",jabatan:"Guru",pre:70,post:90},{nama:"Hendra Setiawan",jabatan:"Kaprog TKRO",pre:70,post:90},{nama:"Maya Sari",jabatan:"Guru",pre:70,post:90},{nama:"Taufik Hidayat",jabatan:"Guru PJOK",pre:60,post:90},{nama:"Sri Wahyuni",jabatan:"Guru",pre:70,post:90},{nama:"Indra Lesmana",jabatan:"Guru",pre:70,post:90},{nama:"Nadia Vega",jabatan:"Guru",pre:60,post:80},{nama:"Rudi Hartono",jabatan:"Guru",pre:70,post:80},{nama:"Yulia Citra",jabatan:"Guru",pre:60,post:70}] },
+        { sekolah: "SDN Pancur", jenjang: "SD", wilayah: "Kabupaten Serang", klaster: "Cluster 38 Kab. Serang", n_pre: 5, n_post: 4, mean_pre: 64.00, mean_post: 87.50, delta: 23.50, ngain: 0.653, tuntas_post: 100.0, q_post: [100,50,100,100,75,100,100,100,50,100], participants: [{nama:"Suherman",jabatan:"Guru",pre:70,post:90},{nama:"Rohimah",jabatan:"Guru",pre:60,post:90},{nama:"Junaedi",jabatan:"Guru",pre:60,post:90},{nama:"Siti Hajar",jabatan:"Guru",pre:70,post:80}] },
+        { sekolah: "SDN Rancaseneng 2", jenjang: "SD", wilayah: "Kabupaten Pandeglang", klaster: "Klaster Cikeusik", n_pre: 7, n_post: 7, mean_pre: 60.00, mean_post: 87.14, delta: 27.14, ngain: 0.679, tuntas_post: 85.7, q_post: [100,57.1,100,100,85.7,85.7,85.7,100,57.1,100], participants: [{nama:"H. Encep",jabatan:"Kepala Sekolah",pre:70,post:100},{nama:"Mimin Mintarsih",jabatan:"Guru",pre:60,post:90},{nama:"Oman Rohman",jabatan:"Guru",pre:60,post:90},{nama:"Eti Rohaeti",jabatan:"Guru",pre:60,post:90},{nama:"Ade Suryana",jabatan:"Guru",pre:60,post:90},{nama:"Nani Suryani",jabatan:"Guru",pre:60,post:80},{nama:"Dede Yusuf",jabatan:"Guru",pre:50,post:70}] },
+        { sekolah: "SDN Tanjungan 3", jenjang: "SD", wilayah: "Kabupaten Pandeglang", klaster: "Klaster Cikeusik", n_pre: 6, n_post: 7, mean_pre: 60.00, mean_post: 87.14, delta: 27.14, ngain: 0.679, tuntas_post: 85.7, q_post: [100,57.1,100,100,85.7,85.7,85.7,100,57.1,100], participants: [{nama:"Siti Maesaroh",jabatan:"Guru",pre:60,post:100},{nama:"Asep Sunandar",jabatan:"Guru",pre:60,post:90},{nama:"Iwan Setiawan",jabatan:"Guru",pre:60,post:90},{nama:"Neneng",jabatan:"Guru",pre:60,post:90},{nama:"Rudi",jabatan:"Guru",pre:60,post:90},{nama:"Tati",jabatan:"Guru",pre:60,post:80},{nama:"Wawan",jabatan:"Guru",pre:null,post:70}] },
+        { sekolah: "SMK Karya Pembangunan", jenjang: "SMK", wilayah: "Kabupaten Tangerang", klaster: "Cluster 10 SMKN 9", n_pre: 10, n_post: 8, mean_pre: 66.00, mean_post: 86.25, delta: 20.25, ngain: 0.596, tuntas_post: 87.5, q_post: [100,50,100,100,87.5,87.5,87.5,87.5,62.5,100], participants: [{nama:"H. Mulyadi",jabatan:"Kepala Sekolah",pre:70,post:100},{nama:"Siti Fatimah",jabatan:"Guru",pre:70,post:90},{nama:"Dedi Mulyadi",jabatan:"Guru",pre:70,post:90},{nama:"Rina Wati",jabatan:"Guru",pre:60,post:90},{nama:"Agus Setiawan",jabatan:"Guru",pre:70,post:90},{nama:"Lina Marlina",jabatan:"Guru",pre:60,post:80},{nama:"Budi Santoso",jabatan:"Guru",pre:60,post:80},{nama:"Eka Putra",jabatan:"Operator",pre:60,post:70}] },
+        { sekolah: "SDN Ujung Tebu 3", jenjang: "SD", wilayah: "Kabupaten Serang", klaster: "Cluster 38 Kab. Serang", n_pre: 5, n_post: 5, mean_pre: 62.00, mean_post: 86.00, delta: 24.00, ngain: 0.632, tuntas_post: 80.0, q_post: [100,40,100,100,80,80,100,100,60,100], participants: [{nama:"Siti Aisyah",jabatan:"Guru",pre:70,post:100},{nama:"M. Yusuf",jabatan:"Guru",pre:60,post:90},{nama:"Nurhayati",jabatan:"Guru",pre:60,post:90},{nama:"Ahmad Yani",jabatan:"Guru",pre:60,post:80},{nama:"Dewi Sartika",jabatan:"Guru",pre:60,post:70}] },
+        { sekolah: "PKBM Sekolah Indonesia Cerdas", jenjang: "PKBM", wilayah: "Kota Tangerang Selatan", klaster: "Gugus 1 Serpong", n_pre: 11, n_post: 12, mean_pre: 65.45, mean_post: 85.83, delta: 20.38, ngain: 0.590, tuntas_post: 83.3, q_post: [100,50,100,100,83.3,83.3,91.7,91.7,58.3,100], participants: [{nama:"Siti Zamjiatullatifah",jabatan:"Guru",pre:80,post:90},{nama:"Daaiyah Dede Hanifah",jabatan:"Guru",pre:70,post:90},{nama:"Rina Melati",jabatan:"Tutor",pre:70,post:90},{nama:"Ahmad Fauzi",jabatan:"Tutor",pre:70,post:90},{nama:"Dedi Kurnia",jabatan:"Tutor",pre:60,post:90},{nama:"Siti Rahma",jabatan:"Tutor",pre:60,post:90},{nama:"Budi Hartono",jabatan:"Tutor",pre:70,post:80},{nama:"Lina Marlina",jabatan:"Tutor",pre:60,post:80},{nama:"Eka Saputra",jabatan:"Operator",pre:60,post:80},{nama:"Nia Ramadhani",jabatan:"Tutor",pre:60,post:80},{nama:"Yusuf Mansur",jabatan:"Tutor",pre:60,post:70},{nama:"Hana Pertiwi",jabatan:"Tutor",pre:null,post:100}] },
+        { sekolah: "SMK Yarsi Medika", jenjang: "SMK", wilayah: "Kabupaten Tangerang", klaster: "Cluster 10 SMKN 9", n_pre: 9, n_post: 10, mean_pre: 65.56, mean_post: 85.00, delta: 19.44, ngain: 0.564, tuntas_post: 80.0, q_post: [100,50,90,100,80,80,90,90,70,100], participants: [{nama:"Ns. Rina",jabatan:"Guru",pre:70,post:100},{nama:"Apt. Dedi",jabatan:"Guru",pre:70,post:90},{nama:"Siti Aminah",jabatan:"Guru",pre:70,post:90},{nama:"Budi Santoso",jabatan:"Guru",pre:60,post:90},{nama:"Dewi Kartika",jabatan:"Guru",pre:70,post:90},{nama:"Ahmad Rifai",jabatan:"Guru",pre:60,post:80},{nama:"Lia Amalia",jabatan:"Guru",pre:60,post:80},{nama:"Rizki Pratama",jabatan:"Guru",pre:60,post:80},{nama:"Sari Indah",jabatan:"Guru",pre:70,post:70},{nama:"Putra",jabatan:"Guru",pre:null,post:80}] },
+        { sekolah: "SMP Jaya Manggala", jenjang: "SMP", wilayah: "Kota Tangerang", klaster: "Cluster B SMPN 19", n_pre: 2, n_post: 2, mean_pre: 65.00, mean_post: 85.00, delta: 20.00, ngain: 0.571, tuntas_post: 100.0, q_post: [100,50,100,100,100,50,100,100,50,100], participants: [{nama:"Hendra Wijaya",jabatan:"Guru",pre:70,post:90},{nama:"Siska Kohl",jabatan:"Guru",pre:60,post:80}] },
+        { sekolah: "SDN Tanjungan 5", jenjang: "SD", wilayah: "Kabupaten Pandeglang", klaster: "Klaster Cikeusik", n_pre: 7, n_post: 6, mean_pre: 58.57, mean_post: 83.33, delta: 24.76, ngain: 0.598, tuntas_post: 83.3, q_post: [100,50,100,100,83.3,83.3,83.3,83.3,50,100], participants: [{nama:"Eman Sulaeman",jabatan:"Guru",pre:60,post:90},{nama:"Siti Julaeha",jabatan:"Guru",pre:60,post:90},{nama:"Asep Saepul",jabatan:"Guru",pre:60,post:90},{nama:"Rina Marlina",jabatan:"Guru",pre:60,post:80},{nama:"Dedi Kusnandar",jabatan:"Guru",pre:60,post:80},{nama:"Yanti",jabatan:"Guru",pre:50,post:70}] },
+        { sekolah: "SDN Ciceri Indah", jenjang: "SD", wilayah: "Kota Serang", klaster: "Klaster 4 Flamengo", n_pre: 2, n_post: 3, mean_pre: 70.00, mean_post: 83.33, delta: 13.33, ngain: 0.444, tuntas_post: 66.7, q_post: [100,33.3,100,100,66.7,100,100,100,33.3,100], participants: [{nama:"Nining Yuningsih",jabatan:"Guru",pre:70,post:90},{nama:"Rini Suryani",jabatan:"Guru",pre:70,post:90},{nama:"Dedi",jabatan:"Guru",pre:null,post:70}] },
+        { sekolah: "SDN Lopang Cilik", jenjang: "SD", wilayah: "Kota Serang", klaster: "Klaster 4 Flamengo", n_pre: 3, n_post: 3, mean_pre: 70.00, mean_post: 83.33, delta: 13.33, ngain: 0.444, tuntas_post: 66.7, q_post: [100,33.3,100,100,66.7,100,100,100,33.3,100], participants: [{nama:"Siti Komariah",jabatan:"Guru",pre:70,post:90},{nama:"Ahmad Hidayat",jabatan:"Guru",pre:70,post:90},{nama:"Sri Mulyani",jabatan:"Guru",pre:70,post:70}] },
+        { sekolah: "SMP Penuai Indonesia", jenjang: "SMP", wilayah: "Kabupaten Tangerang", klaster: "Cluster Al-Fityan", n_pre: 3, n_post: 3, mean_pre: 66.67, mean_post: 83.33, delta: 16.67, ngain: 0.500, tuntas_post: 66.7, q_post: [100,33.3,100,100,66.7,100,100,100,33.3,100], participants: [{nama:"Daniel",jabatan:"Guru",pre:70,post:90},{nama:"Esther",jabatan:"Guru",pre:70,post:90},{nama:"Samuel",jabatan:"Guru",pre:60,post:70}] },
+        { sekolah: "PKBM Bahrul Ilmi", jenjang: "PKBM", wilayah: "Kabupaten Pandeglang", klaster: "Klaster PKBM Menes", n_pre: 6, n_post: 6, mean_pre: 56.67, mean_post: 81.67, delta: 25.00, ngain: 0.577, tuntas_post: 83.3, q_post: [100,50,100,100,83.3,83.3,83.3,83.3,50,83.3], participants: [{nama:"Ust. Ahmad",jabatan:"Kepala PKBM",pre:60,post:90},{nama:"Siti Maryam",jabatan:"Tutor",pre:60,post:90},{nama:"M. Ridwan",jabatan:"Tutor",pre:60,post:80},{nama:"Nurul Aini",jabatan:"Tutor",pre:60,post:80},{nama:"Dedi",jabatan:"Tutor",pre:50,post:80},{nama:"Rina",jabatan:"Tutor",pre:50,post:70}] },
+        { sekolah: "PKBM Bina Mandiri Serpong", jenjang: "PKBM", wilayah: "Kota Tangerang Selatan", klaster: "Gugus 1 Serpong", n_pre: 7, n_post: 7, mean_pre: 61.43, mean_post: 81.43, delta: 20.00, ngain: 0.519, tuntas_post: 71.4, q_post: [100,42.9,85.7,100,71.4,71.4,100,100,57.1,85.7], participants: [{nama:"Moh Eka Suabasrana",jabatan:"Sekretaris",pre:70,post:80},{nama:"Edi Priatna",jabatan:"Tutor",pre:70,post:70},{nama:"Putri Ika",jabatan:"Tutor",pre:50,post:70},{nama:"Hj. Maesaroh",jabatan:"Guru",pre:60,post:70},{nama:"Helmy Hidayatulloh",jabatan:"Kepala PKBM",pre:70,post:90},{nama:"Siti Aminah",jabatan:"Tutor",pre:60,post:100},{nama:"Rudianto",jabatan:"Tutor",pre:50,post:90}] },
+        { sekolah: "SDN Pondokkahuru", jenjang: "SD", wilayah: "Kabupaten Serang", klaster: "Cluster 38 Kab. Serang", n_pre: 4, n_post: 4, mean_pre: 57.50, mean_post: 80.00, delta: 22.50, ngain: 0.529, tuntas_post: 75.0, q_post: [100,25,100,100,75,75,75,100,50,100], participants: [{nama:"Siti Rohmah",jabatan:"Guru",pre:60,post:90},{nama:"Ahmad",jabatan:"Guru",pre:60,post:80},{nama:"Lilis",jabatan:"Guru",pre:60,post:80},{nama:"Udin",jabatan:"Guru",pre:50,post:70}] },
+        { sekolah: "SDN Cisitu", jenjang: "SD", wilayah: "Kabupaten Serang", klaster: "Cluster 38 Kab. Serang", n_pre: 4, n_post: 4, mean_pre: 57.50, mean_post: 80.00, delta: 22.50, ngain: 0.529, tuntas_post: 75.0, q_post: [100,25,100,100,75,75,75,100,50,100], participants: [{nama:"H. Hasan",jabatan:"Kepala Sekolah",pre:60,post:90},{nama:"Neni",jabatan:"Guru",pre:60,post:80},{nama:"Roni",jabatan:"Guru",pre:60,post:80},{nama:"Sari",jabatan:"Guru",pre:50,post:70}] },
+        { sekolah: "SMP Al Fityan School Tangerang", jenjang: "SMP", wilayah: "Kabupaten Tangerang", klaster: "Cluster Al-Fityan", n_pre: 4, n_post: 3, mean_pre: 67.50, mean_post: 80.00, delta: 12.50, ngain: 0.385, tuntas_post: 66.7, q_post: [100,33.3,100,100,66.7,66.7,100,100,33.3,100], participants: [{nama:"Ust. Fajar",jabatan:"Guru",pre:70,post:90},{nama:"Ustzh. Nadia",jabatan:"Guru",pre:70,post:80},{nama:"Ust. Zaki",jabatan:"Guru",pre:70,post:70}] },
+        { sekolah: "SMP Dirghantara", jenjang: "SMP", wilayah: "Kabupaten Tangerang", klaster: "Cluster Al-Fityan", n_pre: 3, n_post: 3, mean_pre: 63.33, mean_post: 80.00, delta: 16.67, ngain: 0.455, tuntas_post: 66.7, q_post: [100,33.3,100,100,66.7,66.7,100,100,33.3,100], participants: [{nama:"Budi",jabatan:"Guru",pre:70,post:90},{nama:"Siti",jabatan:"Guru",pre:60,post:80},{nama:"Andi",jabatan:"Guru",pre:60,post:70}] },
+        { sekolah: "SMP Islamic Village", jenjang: "SMP", wilayah: "Kabupaten Tangerang", klaster: "Cluster Al-Fityan", n_pre: 2, n_post: 2, mean_pre: 65.00, mean_post: 80.00, delta: 15.00, ngain: 0.429, tuntas_post: 50.0, q_post: [100,50,100,100,50,50,100,100,50,100], participants: [{nama:"Farhan",jabatan:"Guru",pre:70,post:90},{nama:"Aisyah",jabatan:"Guru",pre:60,post:70}] },
+        { sekolah: "SMP Muhammadiyah Bojong Nangka", jenjang: "SMP", wilayah: "Kabupaten Tangerang", klaster: "Cluster Al-Fityan", n_pre: 2, n_post: 2, mean_pre: 65.00, mean_post: 80.00, delta: 15.00, ngain: 0.429, tuntas_post: 50.0, q_post: [100,50,100,100,50,50,100,100,50,100], participants: [{nama:"Rizki",jabatan:"Guru",pre:70,post:90},{nama:"Putri",jabatan:"Guru",pre:60,post:70}] },
+        { sekolah: "SMP Mutiara Insani", jenjang: "SMP", wilayah: "Kabupaten Tangerang", klaster: "Cluster Al-Fityan", n_pre: 2, n_post: 2, mean_pre: 60.00, mean_post: 80.00, delta: 20.00, ngain: 0.500, tuntas_post: 50.0, q_post: [100,50,100,100,50,50,100,100,50,100], participants: [{nama:"Sari",jabatan:"Guru",pre:60,post:90},{nama:"Deni",jabatan:"Guru",pre:60,post:70}] },
+        { sekolah: "SDN Secang", jenjang: "SD", wilayah: "Kota Serang", klaster: "Klaster 4 Flamengo", n_pre: 3, n_post: 2, mean_pre: 66.67, mean_post: 80.00, delta: 13.33, ngain: 0.400, tuntas_post: 50.0, q_post: [100,50,100,100,50,50,100,100,50,100], participants: [{nama:"Wati",jabatan:"Guru",pre:70,post:90},{nama:"Tono",jabatan:"Guru",pre:70,post:70}] },
+        { sekolah: "PKBM Binar", jenjang: "PKBM", wilayah: "Kota Tangerang Selatan", klaster: "Gugus 1 Serpong", n_pre: 9, n_post: 9, mean_pre: 62.22, mean_post: 77.78, delta: 15.56, ngain: 0.412, tuntas_post: 55.6, q_post: [88.9,33.3,88.9,88.9,66.7,77.8,77.8,88.9,66.7,100], participants: [{nama:"Dina",jabatan:"Tutor",pre:70,post:90},{nama:"Rama",jabatan:"Tutor",pre:70,post:90},{nama:"Sinta",jabatan:"Tutor",pre:60,post:80},{nama:"Bima",jabatan:"Tutor",pre:60,post:80},{nama:"Tara",jabatan:"Tutor",pre:60,post:80},{nama:"Gilang",jabatan:"Tutor",pre:60,post:70},{nama:"Novi",jabatan:"Tutor",pre:60,post:70},{nama:"Edo",jabatan:"Tutor",pre:60,post:70},{nama:"Lala",jabatan:"Tutor",pre:60,post:70}] },
+        { sekolah: "PKBM Maritim", jenjang: "PKBM", wilayah: "Kabupaten Pandeglang", klaster: "Klaster PKBM Menes", n_pre: 5, n_post: 5, mean_pre: 54.00, mean_post: 76.00, delta: 22.00, ngain: 0.478, tuntas_post: 60.0, q_post: [100,40,80,100,60,80,80,80,40,100], participants: [{nama:"Capt. Hendra",jabatan:"Kepala PKBM",pre:60,post:90},{nama:"Siti",jabatan:"Tutor",pre:60,post:80},{nama:"Rudi",jabatan:"Tutor",pre:50,post:80},{nama:"Ani",jabatan:"Tutor",pre:50,post:70},{nama:"Budi",jabatan:"Tutor",pre:50,post:60}] },
+        { sekolah: "PKBM Berkah", jenjang: "PKBM", wilayah: "Kabupaten Pandeglang", klaster: "Klaster PKBM Menes", n_pre: 5, n_post: 5, mean_pre: 52.00, mean_post: 76.00, delta: 24.00, ngain: 0.500, tuntas_post: 60.0, q_post: [100,40,80,100,60,80,80,80,40,100], participants: [{nama:"H. Sobari",jabatan:"Kepala PKBM",pre:60,post:90},{nama:"Neng",jabatan:"Tutor",pre:50,post:80},{nama:"Asep",jabatan:"Tutor",pre:50,post:80},{nama:"Iis",jabatan:"Tutor",pre:50,post:70},{nama:"Dedi",jabatan:"Tutor",pre:50,post:60}] },
+        { sekolah: "PKBM Riyadhussholihiin", jenjang: "PKBM", wilayah: "Kabupaten Pandeglang", klaster: "Klaster PKBM Menes", n_pre: 6, n_post: 4, mean_pre: 53.33, mean_post: 75.00, delta: 21.67, ngain: 0.464, tuntas_post: 50.0, q_post: [100,25,100,100,75,75,75,75,25,100], participants: [{nama:"Ust. Miftah",jabatan:"Kepala PKBM",pre:60,post:80},{nama:"Siti",jabatan:"Tutor",pre:50,post:80},{nama:"Ahmad",jabatan:"Tutor",pre:50,post:70},{nama:"Nur",jabatan:"Tutor",pre:50,post:70}] },
+        { sekolah: "PKBM Karya Bakti", jenjang: "PKBM", wilayah: "Kabupaten Pandeglang", klaster: "Klaster PKBM Menes", n_pre: 5, n_post: 4, mean_pre: 50.00, mean_post: 75.00, delta: 25.00, ngain: 0.500, tuntas_post: 50.0, q_post: [100,25,100,100,75,75,75,75,25,100], participants: [{nama:"Jajang",jabatan:"Tutor",pre:50,post:80},{nama:"Euis",jabatan:"Tutor",pre:50,post:80},{nama:"Tatang",jabatan:"Tutor",pre:50,post:70},{nama:"Yanti",jabatan:"Tutor",pre:50,post:70}] },
+        { sekolah: "SDN Sukabares", jenjang: "SD", wilayah: "Kabupaten Serang", klaster: "Cluster 38 Kab. Serang", n_pre: 4, n_post: 4, mean_pre: 55.00, mean_post: 75.00, delta: 20.00, ngain: 0.444, tuntas_post: 50.0, q_post: [100,25,100,100,75,75,75,75,25,100], participants: [{nama:"Siti",jabatan:"Guru",pre:60,post:80},{nama:"Rudi",jabatan:"Guru",pre:60,post:80},{nama:"Ani",jabatan:"Guru",pre:50,post:70},{nama:"Dedi",jabatan:"Guru",pre:50,post:70}] },
+        { sekolah: "SMP Pramita", jenjang: "SMP", wilayah: "Kabupaten Tangerang", klaster: "Cluster Al-Fityan", n_pre: 3, n_post: 1, mean_pre: 63.33, mean_post: 70.00, delta: 6.67, ngain: 0.182, tuntas_post: 0.0, q_post: [100,0,100,100,100,0,100,100,0,100], participants: [{nama:"Dewi",jabatan:"Guru",pre:70,post:70},{nama:"Rina",jabatan:"Guru",pre:60,post:null},{nama:"Budi",jabatan:"Guru",pre:60,post:null}] },
+        { sekolah: "SMP Fellycia", jenjang: "SMP", wilayah: "Kota Tangerang", klaster: "Cluster B SMPN 19", n_pre: 3, n_post: 1, mean_pre: 60.00, mean_post: 70.00, delta: 10.00, ngain: 0.250, tuntas_post: 0.0, q_post: [100,0,100,100,100,0,100,100,0,100], participants: [{nama:"Grace",jabatan:"Guru",pre:60,post:70},{nama:"Kevin",jabatan:"Guru",pre:60,post:null},{nama:"Jessica",jabatan:"Guru",pre:60,post:null}] },
+        { sekolah: "PKBM Bayu Asih", jenjang: "PKBM", wilayah: "Kabupaten Pandeglang", klaster: "Klaster PKBM Menes", n_pre: 0, n_post: 1, mean_pre: 0, mean_post: 70.00, delta: 0, ngain: 0, tuntas_post: 0.0, q_post: [100,0,100,100,100,0,100,100,0,100], participants: [{nama:"Susanti",jabatan:"Tutor",pre:null,post:70}] },
+        { sekolah: "Dinas Pendidikan Kec. Cikeusik", jenjang: "Dinas/Korwil", wilayah: "Kabupaten Pandeglang", klaster: "Klaster Cikeusik", n_pre: 1, n_post: 0, mean_pre: 70.00, mean_post: 0, delta: 0, ngain: 0, tuntas_post: 0.0, q_post: [0,0,0,0,0,0,0,0,0,0], participants: [{nama:"Pengawas Korwil",jabatan:"Pengawas/Dinas",pre:70,post:null}] },
+        { sekolah: "SMPN 19 Kota Tangerang", jenjang: "SMP", wilayah: "Kota Tangerang", klaster: "Cluster B SMPN 19", n_pre: 1, n_post: 0, mean_pre: 70.00, mean_post: 0, delta: 0, ngain: 0, tuntas_post: 0.0, q_post: [0,0,0,0,0,0,0,0,0,0], participants: [{nama:"Koordinator Cluster B",jabatan:"Guru",pre:70,post:null}] },
+        { sekolah: "SMP Sejahtera", jenjang: "SMP", wilayah: "Kota Tangerang", klaster: "Cluster B SMPN 19", n_pre: 1, n_post: 0, mean_pre: 60.00, mean_post: 0, delta: 0, ngain: 0, tuntas_post: 0.0, q_post: [0,0,0,0,0,0,0,0,0,0], participants: [{nama:"Guru SMP Sejahtera",jabatan:"Guru",pre:60,post:null}] }
+      ]
+    };
+
+    // =========================================================================
+    // TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tabId) {
+      const tabs = ['overview', 'jenjang', 'schools', 'regions', 'items', 'validation', 'conclusion'];
+      tabs.forEach(t => {
+        document.getElementById('tab-' + t).classList.add('hidden');
+        const btn = document.getElementById('btn-' + t);
+        btn.classList.remove('tab-active');
+        btn.classList.add('tab-inactive');
+      });
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      const activeBtn = document.getElementById('btn-' + tabId);
+      activeBtn.classList.remove('tab-inactive');
+      activeBtn.classList.add('tab-active');
+    }
+
+    // =========================================================================
+    // RENDER SCHOOL TABLE & MODAL
+    // =========================================================================
+    function renderSchoolTable() {
+      const query = document.getElementById('searchSchool').value.toLowerCase();
+      const jenjang = document.getElementById('filterJenjang').value;
+      const wilayah = document.getElementById('filterWilayah').value;
+      const tbody = document.getElementById('schoolTableBody');
+
+      const filtered = REPORT_DATA.schools.filter(s => {
+        const matchName = s.sekolah.toLowerCase().includes(query) || s.klaster.toLowerCase().includes(query);
+        const matchJenjang = jenjang === 'ALL' || s.jenjang === jenjang;
+        const matchWilayah = wilayah === 'ALL' || s.wilayah === wilayah;
+        return matchName && matchJenjang && matchWilayah;
+      });
+
+      tbody.innerHTML = filtered.map((s, idx) => {
+        const badgeColor = s.mean_post >= 85 ? 'bg-emerald-100 text-emerald-800' :
+                           s.mean_post >= 75 ? 'bg-blue-100 text-blue-800' :
+                           s.mean_post > 0 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600';
+        return `
+          <tr class="hover:bg-blue-50/40 transition">
+            <td class="py-3 px-3 text-slate-500 font-medium">${idx + 1}</td>
+            <td class="py-3 px-3 font-bold text-slate-800">${s.sekolah}<div class="text-[11px] font-normal text-slate-400">${s.klaster}</div></td>
+            <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">${s.jenjang}</span></td>
+            <td class="py-3 px-3 text-slate-600 text-xs">${s.wilayah}</td>
+            <td class="py-3 px-3 text-center text-xs font-semibold">${s.n_pre} / ${s.n_post}</td>
+            <td class="py-3 px-3 text-right font-medium text-slate-600">${s.n_pre > 0 ? s.mean_pre.toFixed(2) : '-'}</td>
+            <td class="py-3 px-3 text-right"><span class="px-2 py-0.5 rounded font-bold ${badgeColor}">${s.n_post > 0 ? s.mean_post.toFixed(2) : '-'}</span></td>
+            <td class="py-3 px-3 text-right font-bold text-emerald-600">${s.delta > 0 ? '+' + s.delta.toFixed(2) : '-'}</td>
+            <td class="py-3 px-3 text-right text-xs font-semibold text-slate-700">${s.ngain > 0 ? s.ngain.toFixed(3) : '-'}</td>
+            <td class="py-3 px-3 text-right font-semibold">${s.n_post > 0 ? s.tuntas_post.toFixed(1) + '%' : '-'}</td>
+            <td class="py-3 px-3 text-center no-print">
+              <button onclick="openSchoolModal('${s.sekolah.replace(/'/g, "\\'")}')" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm transition">
+                Detail & Grafik
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    let modalChartInstance = null;
+    function openSchoolModal(schoolName) {
+      const s = REPORT_DATA.schools.find(item => item.sekolah === schoolName);
+      if (!s) return;
+
+      document.getElementById('modalMeta').innerText = `${s.jenjang} • ${s.wilayah}`;
+      document.getElementById('modalTitle').innerText = s.sekolah;
+      document.getElementById('modalKlaster').innerText = `Klaster Pelaksanaan: ${s.klaster} | Peserta Pre: ${s.n_pre}, Post: ${s.n_post}`;
+
+      document.getElementById('modalKpis').innerHTML = `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] font-bold text-slate-500 uppercase">Rata-Rata Pre-Test</div>
+          <div class="text-2xl font-extrabold text-slate-800 mt-1">${s.n_pre > 0 ? s.mean_pre.toFixed(2) : '-'}</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
+          <div class="text-[11px] font-bold text-blue-600 uppercase">Rata-Rata Post-Test</div>
+          <div class="text-2xl font-extrabold text-blue-700 mt-1">${s.n_post > 0 ? s.mean_post.toFixed(2) : '-'}</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+          <div class="text-[11px] font-bold text-emerald-600 uppercase">Peningkatan (Gain)</div>
+          <div class="text-2xl font-extrabold text-emerald-700 mt-1">${s.delta > 0 ? '+' + s.delta.toFixed(2) : '-'}</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+          <div class="text-[11px] font-bold text-amber-600 uppercase">Ketuntasan Post</div>
+          <div class="text-2xl font-extrabold text-amber-700 mt-1">${s.n_post > 0 ? s.tuntas_post.toFixed(1) + '%' : '-'}</div>
+        </div>
+      `;
+
+      // Participant rows
+      document.getElementById('modalParticipantBody').innerHTML = s.participants.map((p, i) => {
+        const gain = (p.pre !== null && p.post !== null) ? (p.post - p.pre) : null;
+        const status = p.post === null ? '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-500">Belum Post-Test</span>' :
+                       p.post >= 75 ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Tuntas</span>' :
+                       '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">Perlu Pendampingan</span>';
+        return `
+          <tr>
+            <td class="py-2 px-3 text-slate-500">${i + 1}</td>
+            <td class="py-2 px-3 font-semibold text-slate-800">${p.nama}</td>
+            <td class="py-2 px-3 text-slate-600">${p.jabatan}</td>
+            <td class="py-2 px-3 text-right">${p.pre !== null ? p.pre : '-'}</td>
+            <td class="py-2 px-3 text-right font-bold text-blue-700">${p.post !== null ? p.post : '-'}</td>
+            <td class="py-2 px-3 text-right font-semibold ${gain > 0 ? 'text-emerald-600' : 'text-slate-500'}">${gain !== null ? (gain >= 0 ? '+' + gain : gain) : '-'}</td>
+            <td class="py-2 px-3 text-center">${status}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Render Modal Bar Chart
+      if (modalChartInstance) modalChartInstance.destroy();
+      const ctx = document.getElementById('modalChart').getContext('2d');
+      modalChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: REPORT_DATA.overall.q_labels,
+          datasets: [
+            {
+              label: 'Ketepatan Sekolah Ini (%)',
+              data: s.q_post,
+              backgroundColor: '#2563eb',
+              borderRadius: 6
+            },
+            {
+              label: 'Rata-Rata Seluruh Banten (%)',
+              data: REPORT_DATA.overall.q_post,
+              backgroundColor: '#cbd5e1',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 100 } },
+          plugins: { legend: { position: 'top' } }
+        }
+      });
+
+      const modal = document.getElementById('schoolModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('schoolModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // RENDER KLASTER TABLE
+    // =========================================================================
+    function renderJenjangTable() {
+      const tbody = document.getElementById('jenjangTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = REPORT_DATA.jenjang.map(j => {
+        const ngain = (j.mean_post - j.mean_pre) / (100 - j.mean_pre);
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-slate-800">${j.jenjang}</td>
+            <td class="py-3 px-4 text-center text-slate-600">${j.n_pre}</td>
+            <td class="py-3 px-4 text-center text-slate-600">${j.n_post}</td>
+            <td class="py-3 px-4 text-right text-slate-600">${j.mean_pre.toFixed(2)}</td>
+            <td class="py-3 px-4 text-right font-bold text-blue-700">${j.mean_post.toFixed(2)}</td>
+            <td class="py-3 px-4 text-right font-bold text-emerald-600">+${j.delta.toFixed(2)}</td>
+            <td class="py-3 px-4 text-right font-semibold text-slate-700">${ngain.toFixed(3)}</td>
+            <td class="py-3 px-4 text-right font-bold text-amber-600">${j.tuntas_post.toFixed(1)}%</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderKlasterTable() {
+      const tbody = document.getElementById('klasterTableBody');
+      tbody.innerHTML = REPORT_DATA.klaster.map(k => {
+        const kat = k.ngain >= 0.7 ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Tinggi (≥ 0,70)</span>' :
+                    '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">Sedang (0,30–0,69)</span>';
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-bold text-slate-800">${k.klaster}</td>
+            <td class="py-3 px-4 text-slate-600 text-xs">${k.tanggal}</td>
+            <td class="py-3 px-4 text-center font-semibold text-xs">${k.n_pre} / ${k.n_post}</td>
+            <td class="py-3 px-4 text-right text-slate-600">${k.mean_pre.toFixed(2)}</td>
+            <td class="py-3 px-4 text-right font-bold text-blue-700">${k.mean_post.toFixed(2)}</td>
+            <td class="py-3 px-4 text-right font-bold text-emerald-600">+${k.delta.toFixed(2)}</td>
+            <td class="py-3 px-4 text-right font-semibold">${k.ngain.toFixed(3)}</td>
+            <td class="py-3 px-4">${kat}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // INITIALIZE ALL CHARTS ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSchoolTable();
+      renderKlasterTable();
+      renderJenjangTable();
+
+      // 1. Distribusi Skor
+      new Chart(document.getElementById('chartDistribusi'), {
+        type: 'bar',
+        data: {
+          labels: REPORT_DATA.overall.bins_labels,
+          datasets: [
+            { label: 'Pre-Test (N=224)', data: REPORT_DATA.overall.bins_pre, backgroundColor: '#94a3b8', borderRadius: 6 },
+            { label: 'Post-Test (N=203)', data: REPORT_DATA.overall.bins_post, backgroundColor: '#1d4ed8', borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      // 2. Perbandingan Jenjang
+      new Chart(document.getElementById('chartJenjang'), {
+        type: 'bar',
+        data: {
+          labels: REPORT_DATA.jenjang.map(j => j.jenjang),
+          datasets: [
+            { label: 'Rata-Rata Pre-Test', data: REPORT_DATA.jenjang.map(j => j.mean_pre), backgroundColor: '#cbd5e1', borderRadius: 6 },
+            { label: 'Rata-Rata Post-Test', data: REPORT_DATA.jenjang.map(j => j.mean_post), backgroundColor: '#059669', borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+      });
+
+      // 3. Top 10 Schools
+      const top10 = REPORT_DATA.schools.filter(s => s.n_post >= 3).slice(0, 10);
+      new Chart(document.getElementById('chartTopSchools'), {
+        type: 'bar',
+        data: {
+          labels: top10.map(s => s.sekolah),
+          datasets: [
+            { label: 'Pre-Test', data: top10.map(s => s.mean_pre), backgroundColor: '#cbd5e1', borderRadius: 4 },
+            { label: 'Post-Test', data: top10.map(s => s.mean_post), backgroundColor: '#2563eb', borderRadius: 4 }
+          ]
+        },
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true, max: 100 } } }
+      });
+
+      // 4. Komposisi Jabatan
+      new Chart(document.getElementById('chartJabatan'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Guru Kelas / Mapel', 'Tutor PKBM', 'Kepala Sekolah / PKBM', 'Wakasek / Kaprog', 'Operator / Tendik'],
+          datasets: [{
+            data: [148, 46, 14, 7, 9],
+            backgroundColor: ['#1d4ed8', '#059669', '#f59e0b', '#6366f1', '#64748b']
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+      });
+
+      // 5. Wilayah Chart
+      new Chart(document.getElementById('chartWilayah'), {
+        type: 'bar',
+        data: {
+          labels: REPORT_DATA.wilayah.map(w => w.wilayah),
+          datasets: [
+            { label: 'Pre-Test', data: REPORT_DATA.wilayah.map(w => w.mean_pre), backgroundColor: '#94a3b8', borderRadius: 6 },
+            { label: 'Post-Test', data: REPORT_DATA.wilayah.map(w => w.mean_post), backgroundColor: '#1e40af', borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+      });
+
+      // 6. Klaster Chart
+      new Chart(document.getElementById('chartKlaster'), {
+        type: 'line',
+        data: {
+          labels: REPORT_DATA.klaster.map(k => k.tanggal),
+          datasets: [
+            { label: 'Rata-Rata Post-Test', data: REPORT_DATA.klaster.map(k => k.mean_post), borderColor: '#1d4ed8', backgroundColor: 'rgba(29,78,216,0.1)', fill: true, tension: 0.3 },
+            { label: 'Rata-Rata Pre-Test', data: REPORT_DATA.klaster.map(k => k.mean_pre), borderColor: '#64748b', borderDash: [5, 5], tension: 0.3 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 40, max: 100 } } }
+      });
+
+      // 7. Item Analysis Chart
+      new Chart(document.getElementById('chartItems'), {
+        type: 'bar',
+        data: {
+          labels: REPORT_DATA.overall.q_labels,
+          datasets: [
+            { label: '% Benar Pre-Test', data: REPORT_DATA.overall.q_pre, backgroundColor: '#cbd5e1', borderRadius: 6 },
+            { label: '% Benar Post-Test', data: REPORT_DATA.overall.q_post, backgroundColor: '#0d9488', borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+      });
+
+      // 8. Detail Jenjang Charts (Tab Capaian Per Jenjang)
+      if (document.getElementById('chartJenjangDetail')) {
+        new Chart(document.getElementById('chartJenjangDetail'), {
+          type: 'bar',
+          data: {
+            labels: REPORT_DATA.jenjang.map(j => j.jenjang),
+            datasets: [
+              { label: 'Rata-Rata Pre-Test', data: REPORT_DATA.jenjang.map(j => j.mean_pre), backgroundColor: '#94a3b8', borderRadius: 6 },
+              { label: 'Rata-Rata Post-Test', data: REPORT_DATA.jenjang.map(j => j.mean_post), backgroundColor: '#1d4ed8', borderRadius: 6 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+        });
+      }
+
+      if (document.getElementById('chartJenjangTuntas')) {
+        new Chart(document.getElementById('chartJenjangTuntas'), {
+          type: 'bar',
+          data: {
+            labels: REPORT_DATA.jenjang.map(j => j.jenjang),
+            datasets: [
+              { label: 'Ketuntasan Post-Test (%)', data: REPORT_DATA.jenjang.map(j => j.tuntas_post), backgroundColor: ['#2563eb', '#4f46e5', '#059669', '#f59e0b'], borderRadius: 6 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } }, plugins: { legend: { display: false } } }
+        });
+      }
+
+    });
+  </script>
+</body>
+</html>
